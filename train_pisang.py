@@ -110,11 +110,6 @@ def check_and_quarantine_images():
 
 check_and_quarantine_images()
 
-
-# ==============================
-# MEMUAT DATASET
-# ==============================
-
 train_ds = tf.keras.utils.image_dataset_from_directory(
     str(TRAIN_DIR),
     image_size=IMAGE_SIZE,
@@ -154,18 +149,8 @@ test_ds = tf.keras.utils.image_dataset_from_directory(
     shuffle=False
 )
 
-
-# ==============================
-# MENYIMPAN NAMA KELAS
-# ==============================
-
 with open(LABEL_PATH, "w", encoding="utf-8") as file:
     json.dump(class_names, file, indent=4, ensure_ascii=False)
-
-
-# ==============================
-# CLASS WEIGHT
-# ==============================
 
 train_labels = np.concatenate([
     labels.numpy() for _, labels in train_ds
@@ -184,21 +169,11 @@ class_weights = {
 
 print("\nClass weight:", class_weights)
 
-
-# ==============================
-# OPTIMASI DATASET
-# ==============================
-
 AUTOTUNE = tf.data.AUTOTUNE
 
 train_ds = train_ds.prefetch(AUTOTUNE)
 valid_ds = valid_ds.prefetch(AUTOTUNE)
 test_ds = test_ds.prefetch(AUTOTUNE)
-
-
-# ==============================
-# DATA AUGMENTATION
-# ==============================
 
 data_augmentation = tf.keras.Sequential(
     [
@@ -209,11 +184,6 @@ data_augmentation = tf.keras.Sequential(
     ],
     name="data_augmentation"
 )
-
-
-# ==============================
-# MEMBANGUN MODEL MOBILENETV2
-# ==============================
 
 base_model = MobileNetV2(
     input_shape=(*IMAGE_SIZE, 3),
@@ -246,11 +216,6 @@ model.compile(
 
 model.summary()
 
-
-# ==============================
-# CALLBACK TRAINING
-# ==============================
-
 callbacks = [
     ModelCheckpoint(
         filepath=str(MODEL_PATH),
@@ -276,11 +241,6 @@ callbacks = [
     )
 ]
 
-
-# ==============================
-# TRAINING TAHAP 1
-# ==============================
-
 print("\n===== TRAINING TAHAP 1: FEATURE EXTRACTION =====")
 
 model.fit(
@@ -290,11 +250,6 @@ model.fit(
     class_weight=class_weights,
     callbacks=callbacks
 )
-
-
-# ==============================
-# TRAINING TAHAP 2
-# ==============================
 
 print("\n===== TRAINING TAHAP 2: FINE-TUNING =====")
 
@@ -321,11 +276,6 @@ model.fit(
     callbacks=callbacks
 )
 
-
-# ==============================
-# MEMUAT MODEL TERBAIK
-# ==============================
-
 print("\n===== MEMUAT MODEL TERBAIK =====")
 
 if not MODEL_PATH.exists():
@@ -338,22 +288,12 @@ model = tf.keras.models.load_model(str(MODEL_PATH))
 
 print(f"Checkpoint berhasil dimuat: {MODEL_PATH}")
 
-
-# ==============================
-# EVALUASI DATA TEST
-# ==============================
-
 print("\n===== EVALUASI DATA TEST =====")
 
 test_loss, test_accuracy = model.evaluate(test_ds, verbose=1)
 
 print(f"\nTest Loss     : {test_loss:.4f}")
 print(f"Test Accuracy : {test_accuracy * 100:.2f}%")
-
-
-# ==============================
-# PREDIKSI DATA TEST
-# ==============================
 
 y_true = np.concatenate([
     labels.numpy() for _, labels in test_ds
@@ -362,11 +302,6 @@ y_true = np.concatenate([
 probabilities = model.predict(test_ds, verbose=1)
 
 y_pred = np.argmax(probabilities, axis=1)
-
-
-# ==============================
-# CLASSIFICATION REPORT
-# ==============================
 
 print("\n===== CLASSIFICATION REPORT =====")
 
@@ -381,11 +316,6 @@ print(
     )
 )
 
-
-# ==============================
-# CONFUSION MATRIX ANGKA
-# ==============================
-
 print("\n===== CONFUSION MATRIX =====")
 
 cm = confusion_matrix(
@@ -395,11 +325,6 @@ cm = confusion_matrix(
 )
 
 print(cm)
-
-
-# ==============================
-# VISUALISASI CONFUSION MATRIX
-# ==============================
 
 plt.figure(figsize=(7, 6))
 
@@ -460,20 +385,10 @@ print(
     f"{CONFUSION_MATRIX_PATH}"
 )
 
-
-# ==============================
-# MENYIMPAN BOBOT MODEL
-# ==============================
-
 model.save_weights(str(WEIGHTS_PATH))
 
 print(f"\nBobot model tersimpan: {WEIGHTS_PATH}")
 print(f"Model lengkap tersimpan: {MODEL_PATH}")
-
-
-# ==============================
-# EKSPOR MODEL TFLITE
-# ==============================
 
 print("\n===== EKSPOR MODEL TFLITE =====")
 
@@ -486,11 +401,6 @@ with open(TFLITE_PATH, "wb") as file:
 
 print(f"Model TFLite tersimpan: {TFLITE_PATH}")
 print(f"Label kelas tersimpan: {LABEL_PATH}")
-
-
-# ==============================
-# SELESAI
-# ==============================
 
 print("\nSELESAI!")
 print("Training, evaluasi, dan ekspor model berhasil.")
