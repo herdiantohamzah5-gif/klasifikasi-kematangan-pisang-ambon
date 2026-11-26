@@ -133,17 +133,13 @@ st.markdown(
     }
 
     .stApp [data-testid="stRadio"] label,
-    .stApp [data-testid="stRadio"] label p,
-    .stApp [data-testid="stRadio"] div[role="radiogroup"] label,
-    .stApp [data-testid="stRadio"] div[role="radiogroup"] label p {
+    .stApp [data-testid="stRadio"] label p {
         color: #142b23 !important;
         opacity: 1 !important;
         font-size: 14px !important;
         font-weight: 600 !important;
     }
 
-    .stApp [data-testid="stFileUploader"] label,
-    .stApp [data-testid="stCameraInput"] label,
     .stApp [data-testid="stWidgetLabel"] p {
         color: #142b23 !important;
         opacity: 1 !important;
@@ -202,9 +198,20 @@ st.markdown(
         color: #c7e3d5 !important;
     }
 
-    section[data-testid="stSidebar"] [data-testid="stRadio"] label,
-    section[data-testid="stSidebar"] [data-testid="stRadio"] label p {
-        color: #f0fdf4 !important;
+    .stApp section[data-testid="stSidebar"] [data-testid="stRadio"] label,
+    .stApp section[data-testid="stSidebar"] [data-testid="stRadio"] label *,
+    .stApp section[data-testid="stSidebar"] [data-testid="stRadio"] label p,
+    .stApp section[data-testid="stSidebar"] [data-testid="stRadio"] label span {
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
+        opacity: 1 !important;
+        font-weight: 600 !important;
+    }
+
+    .stApp section[data-testid="stSidebar"] [data-testid="stRadio"] label:hover,
+    .stApp section[data-testid="stSidebar"] [data-testid="stRadio"] label:hover * {
+        color: #86efac !important;
+        -webkit-text-fill-color: #86efac !important;
     }
 
     .brand {
@@ -226,37 +233,6 @@ st.markdown(
         color: #c7e3d5 !important;
         font-size: 12px;
         line-height: 1.7;
-    }
-
-    .sidebar-card {
-        border: 1px solid rgba(255,255,255,.16);
-        border-radius: 14px;
-        padding: 15px;
-        margin-top: 15px;
-    }
-
-    .sidebar-card-title {
-        color: white;
-        font-size: 14px;
-        font-weight: 800;
-        margin-bottom: 8px;
-    }
-
-    .class-row {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 9px 0;
-        font-size: 12px;
-        color: #f0fdf4;
-    }
-
-    .dot {
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        display: inline-block;
-        flex: 0 0 10px;
     }
 
     /* HERO */
@@ -428,20 +404,66 @@ st.markdown(
         line-height: 1.7;
     }
 
-    /* UPLOAD DAN KAMERA */
+    /* =================================================
+       PERBAIKAN UTAMA: UPLOAD FOTO
+       Memastikan latar, tombol, dan teks terlihat jelas
+       ================================================= */
 
-    div[data-testid="stFileUploader"],
-    div[data-testid="stCameraInput"] {
-        background: white;
-        border: 1px dashed #9acbb0;
-        border-radius: 13px;
-        padding: 10px;
+    .stApp [data-testid="stFileUploader"] {
+        background: #ffffff !important;
+        border: 1px dashed #9acbb0 !important;
+        border-radius: 13px !important;
+        padding: 10px !important;
     }
 
-    div[data-testid="stFileUploader"] p,
-    div[data-testid="stFileUploader"] span,
-    div[data-testid="stCameraInput"] p {
+    .stApp [data-testid="stFileUploaderDropzone"] {
+        background: #f8fcf9 !important;
+        border: 1px dashed #9acbb0 !important;
+        border-radius: 10px !important;
+    }
+
+    .stApp [data-testid="stFileUploaderDropzone"] * {
         color: #263c32 !important;
+        -webkit-text-fill-color: #263c32 !important;
+        opacity: 1 !important;
+    }
+
+    .stApp [data-testid="stFileUploaderDropzone"] button {
+        background: #e8f5ed !important;
+        border: 1px solid #9acbb0 !important;
+        color: #064e3b !important;
+        -webkit-text-fill-color: #064e3b !important;
+        border-radius: 8px !important;
+        font-weight: 700 !important;
+    }
+
+    .stApp [data-testid="stFileUploaderDropzone"] button:hover {
+        background: #d6f0df !important;
+        border-color: #078653 !important;
+    }
+
+    .stApp [data-testid="stFileUploader"] label,
+    .stApp [data-testid="stFileUploader"] label *,
+    .stApp [data-testid="stFileUploader"] p,
+    .stApp [data-testid="stFileUploader"] span,
+    .stApp [data-testid="stFileUploader"] small {
+        color: #263c32 !important;
+        -webkit-text-fill-color: #263c32 !important;
+        opacity: 1 !important;
+    }
+
+    /* KAMERA */
+
+    .stApp [data-testid="stCameraInput"] {
+        background: #ffffff !important;
+        border: 1px dashed #9acbb0 !important;
+        border-radius: 13px !important;
+        padding: 10px !important;
+    }
+
+    .stApp [data-testid="stCameraInput"] * {
+        color: #263c32 !important;
+        opacity: 1 !important;
     }
 
     div[data-testid="stAlert"] {
@@ -851,25 +873,13 @@ def show_about():
     col1, col2, col3 = st.columns(3)
 
     with col1:
-        render_feature(
-            "🌱",
-            "Unripe",
-            "Pisang mentah atau belum matang.",
-        )
+        render_feature("🌱", "Unripe", "Pisang mentah atau belum matang.")
 
     with col2:
-        render_feature(
-            "🍌",
-            "Ripe",
-            "Pisang matang.",
-        )
+        render_feature("🍌", "Ripe", "Pisang matang.")
 
     with col3:
-        render_feature(
-            "⚠️",
-            "Rotten",
-            "Pisang dengan ciri visual kategori busuk.",
-        )
+        render_feature("⚠️", "Rotten", "Pisang dengan ciri visual kategori busuk.")
 
     st.info(
         "Aplikasi merupakan alat bantu informasi berbasis "
@@ -1039,6 +1049,7 @@ def show_home():
         st.success("● Model siap digunakan")
 
     # PILIHAN SUMBER GAMBAR
+
     source_mode = st.radio(
         "Pilih sumber gambar",
         ["📁 Upload Foto", "📷 Mode Kamera"],
@@ -1146,6 +1157,7 @@ def show_home():
         )
 
     # IDENTITAS GAMBAR
+
     current_result_key = (
         f"{source_mode}:{image_key}"
         if image_key is not None
@@ -1159,9 +1171,7 @@ def show_home():
         st.session_state["execution_metrics"] = None
         st.session_state["result_image_key"] = current_result_key
 
-    # =====================================================
     # PROSES ANALISIS DAN TAMBAH KERANJANG OTOMATIS
-    # =====================================================
 
     if analyze_clicked and current_image is not None:
 
@@ -1180,7 +1190,8 @@ def show_home():
             st.session_state["execution_metrics"] = analysis["metrics"]
             st.session_state["result_image_key"] = current_result_key
 
-            # TAMBAHKAN OTOMATIS BERDASARKAN HASIL KLASIFIKASI
+            # TAMBAHKAN OTOMATIS JIKA KLASIFIKASI BERHASIL
+
             prediction = analysis["prediction"]
             object_result = analysis["object_check"]
 
@@ -1193,14 +1204,17 @@ def show_home():
                 }
 
                 predicted_class = prediction["class"]
-                basket_key = basket_mapping[predicted_class]
 
-                st.session_state[basket_key] += 1
+                if predicted_class in basket_mapping:
 
-                st.session_state["basket_notice"] = (
-                    f"{CATEGORY_INFO[predicted_class]['title']} "
-                    "berhasil ditambahkan otomatis ke keranjang."
-                )
+                    basket_key = basket_mapping[predicted_class]
+
+                    st.session_state[basket_key] += 1
+
+                    st.session_state["basket_notice"] = (
+                        f"{CATEGORY_INFO[predicted_class]['title']} "
+                        "berhasil ditambahkan otomatis ke keranjang."
+                    )
 
             print("\n[AI FRUIT SCANNER]")
             print(f"Status: {analysis['metrics']['status']}")
@@ -1225,9 +1239,7 @@ def show_home():
             st.error("Proses analisis gagal.")
             st.exception(error)
 
-    # =====================================================
     # TAMPILAN HASIL
-    # =====================================================
 
     with result_col:
 
@@ -1272,6 +1284,7 @@ def show_home():
         else:
 
             # WAKTU PROSES
+
             if metrics is not None:
 
                 st.markdown("#### ⏱️ Performa Analisis")
@@ -1297,6 +1310,7 @@ def show_home():
                     )
 
             # OBJEK BUKAN PISANG
+
             if object_result is not None and not object_result["is_banana"]:
 
                 st.error(
@@ -1323,6 +1337,7 @@ def show_home():
                 )
 
             # HASIL KLASIFIKASI
+
             elif result is not None:
 
                 predicted_class = result["class"]
@@ -1420,11 +1435,15 @@ def show_basket():
         unsafe_allow_html=True,
     )
 
+    # AMBIL JUMLAH KERANJANG
+
     ripe_count = int(st.session_state["basket_ripe"])
     unripe_count = int(st.session_state["basket_unripe"])
     rotten_count = int(st.session_state["basket_rotten"])
 
     total_count = ripe_count + unripe_count + rotten_count
+
+    # TAMPILAN JUMLAH
 
     col1, col2, col3, col4 = st.columns(4)
 
@@ -1453,6 +1472,8 @@ def show_basket():
         )
 
     # NOTIFIKASI KERANJANG
+    # Notifikasi hanya ditampilkan dan dihapus satu kali.
+
     notice = st.session_state.pop("basket_notice", None)
 
     if notice:
@@ -1466,6 +1487,7 @@ def show_basket():
     st.divider()
 
     # RESET KERANJANG
+
     reset_button = st.button(
         "🔄 Reset Keranjang",
         width="stretch",
